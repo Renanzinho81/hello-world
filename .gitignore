@@ -1,0 +1,7 @@
+__pycache__/
+.env
+*.pem
+*.p12
+*.crt
+*.key
+.DS_Store
