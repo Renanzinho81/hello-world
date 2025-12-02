@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inter Pix QRCode</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Gerar cobrança Pix com QRCode</h1>
+      <p>Exemplo mínimo para criar a cobrança, exibir o QRCode e acompanhar o pagamento.</p>
+    </header>
+    <main>
+      <form id="charge-form">
+        <label>
+          Valor (R$)
+          <input type="number" id="amount" name="amount" min="0" step="0.01" required />
+        </label>
+        <label>
+          Nome do pagador (opcional)
+          <input type="text" id="payerName" name="payerName" placeholder="Cliente da Silva" />
+        </label>
+        <label>
+          CPF do pagador (opcional)
+          <input type="text" id="payerTaxId" name="payerTaxId" placeholder="00000000000" />
+        </label>
+        <label>
+          Descrição
+          <textarea id="description" name="description" placeholder="Referência ou número do pedido"></textarea>
+        </label>
+        <div></div>
+        <button type="submit">Gerar QRCode</button>
+      </form>
+      <p id="error" class="error"></p>
+
+      <section id="result" class="hidden">
+        <h2>Pagamento</h2>
+        <p>TXID: <strong id="txid">--</strong></p>
+        <p>Status: <span class="badge" id="charge-status">---</span></p>
+
+        <div class="qr-wrapper">
+          <img id="qr-image" class="hidden" alt="QRCode Pix" />
+          <div class="code-box hidden">
+            <h3>Código copia e cola</h3>
+            <p id="qr-text"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/static/main.js"></script>
+  </body>
+</html>
